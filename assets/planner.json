@@ -1,0 +1,655 @@
+{
+  "version": 1,
+  "objects": [
+    {
+      "id": "sofa",
+      "label": "Sofa",
+      "glyph": "\u25b0",
+      "dimensions": [
+        1.82,
+        0.83,
+        0.78
+      ],
+      "x": 2.3499999046325684,
+      "y": 2.0,
+      "angle": 270.00000068324533
+    },
+    {
+      "id": "tv_stand",
+      "label": "TV + stand",
+      "glyph": "\u25a3",
+      "dimensions": [
+        1.37,
+        0.44,
+        1.13
+      ],
+      "x": 0.550000011920929,
+      "y": 1.850000023841858,
+      "angle": 90.00000250447816
+    },
+    {
+      "id": "desk",
+      "label": "Desk + PC",
+      "glyph": "\u25a4",
+      "dimensions": [
+        1.6,
+        0.8,
+        0.74
+      ],
+      "x": 3.8499999046325684,
+      "y": 2.1500000953674316,
+      "angle": 90.00000250447816
+    },
+    {
+      "id": "office_chair",
+      "label": "Office chair",
+      "glyph": "\u2667",
+      "dimensions": [
+        0.695,
+        0.675,
+        1.1
+      ],
+      "x": 4.599999904632568,
+      "y": 2.0999999046325684,
+      "angle": 270.00000068324533
+    },
+    {
+      "id": "dining_table",
+      "label": "Dining table",
+      "glyph": "\u25a5",
+      "dimensions": [
+        1.18,
+        0.74,
+        0.75
+      ],
+      "x": 5.599999904632568,
+      "y": 2.6500000953674316,
+      "angle": 0.0
+    },
+    {
+      "id": "bed",
+      "label": "Bed",
+      "glyph": "\u25b0",
+      "dimensions": [
+        1.25,
+        2.11,
+        0.85
+      ],
+      "x": 1.3250000476837158,
+      "y": 4.914999961853027,
+      "angle": 0.0
+    },
+    {
+      "id": "side_table",
+      "label": "Side table",
+      "glyph": "\u25a2",
+      "dimensions": [
+        0.53,
+        0.5,
+        0.63
+      ],
+      "x": 1.649999976158142,
+      "y": 1.5,
+      "angle": 90.00000250447816
+    },
+    {
+      "id": "dining_chair_1",
+      "label": "Dining chair 1",
+      "glyph": "\u2667",
+      "dimensions": [
+        0.4,
+        0.48,
+        0.87
+      ],
+      "x": 5.320000171661377,
+      "y": 2.009999990463257,
+      "angle": 180.00000500895632
+    },
+    {
+      "id": "dining_chair_2",
+      "label": "Dining chair 2",
+      "glyph": "\u2667",
+      "dimensions": [
+        0.4,
+        0.48,
+        0.87
+      ],
+      "x": 5.319999694824219,
+      "y": 3.2899999618530273,
+      "angle": 0.0
+    },
+    {
+      "id": "dining_chair_3",
+      "label": "Dining chair 3",
+      "glyph": "\u2667",
+      "dimensions": [
+        0.4,
+        0.48,
+        0.87
+      ],
+      "x": 5.880000114440918,
+      "y": 2.009999990463257,
+      "angle": 180.00000500895632
+    },
+    {
+      "id": "dining_chair_4",
+      "label": "Dining chair 4",
+      "glyph": "\u2667",
+      "dimensions": [
+        0.4,
+        0.48,
+        0.87
+      ],
+      "x": 5.880000114440918,
+      "y": 3.2899999618530273,
+      "angle": 0.0
+    }
+  ],
+  "fixed": [
+    {
+      "name": "South west pier",
+      "kind": "architecture",
+      "min": [
+        0.0,
+        -0.12,
+        0.0
+      ],
+      "max": [
+        0.7,
+        0.0,
+        2.4
+      ]
+    },
+    {
+      "name": "South east wall",
+      "kind": "architecture",
+      "min": [
+        3.45,
+        -0.12,
+        0.0
+      ],
+      "max": [
+        7.2,
+        0.0,
+        2.4
+      ]
+    },
+    {
+      "name": "West lower wall",
+      "kind": "architecture",
+      "min": [
+        -0.12,
+        0.0,
+        0.0
+      ],
+      "max": [
+        0.0,
+        0.95,
+        2.4
+      ]
+    },
+    {
+      "name": "West window sill wall",
+      "kind": "architecture",
+      "min": [
+        -0.12,
+        0.9499999999999998,
+        0.0
+      ],
+      "max": [
+        0.0,
+        2.65,
+        0.95
+      ]
+    },
+    {
+      "name": "West solid strip",
+      "kind": "architecture",
+      "min": [
+        -0.12,
+        2.6499999999999995,
+        0.0
+      ],
+      "max": [
+        0.0,
+        3.45,
+        2.4
+      ]
+    },
+    {
+      "name": "Bedroom west sill",
+      "kind": "architecture",
+      "min": [
+        -0.12,
+        3.4500000000000006,
+        0.0
+      ],
+      "max": [
+        0.0,
+        5.65,
+        0.8
+      ]
+    },
+    {
+      "name": "Bedroom west upper pier",
+      "kind": "architecture",
+      "min": [
+        -0.12,
+        5.65,
+        0.0
+      ],
+      "max": [
+        0.0,
+        6.119999999999999,
+        2.4
+      ]
+    },
+    {
+      "name": "Bedroom north wall",
+      "kind": "architecture",
+      "min": [
+        0.0,
+        6.12,
+        0.0
+      ],
+      "max": [
+        3.5,
+        6.239999999999999,
+        2.4
+      ]
+    },
+    {
+      "name": "Service north wall",
+      "kind": "architecture",
+      "min": [
+        3.4999999999999996,
+        5.720000000000001,
+        0.0
+      ],
+      "max": [
+        7.199999999999999,
+        5.84,
+        2.4
+      ]
+    },
+    {
+      "name": "East upper perimeter",
+      "kind": "architecture",
+      "min": [
+        7.2,
+        1.3999999999999995,
+        0.0
+      ],
+      "max": [
+        7.319999999999999,
+        5.78,
+        2.4
+      ]
+    },
+    {
+      "name": "East entrance lower pier",
+      "kind": "architecture",
+      "min": [
+        7.2,
+        0.0,
+        0.0
+      ],
+      "max": [
+        7.319999999999999,
+        0.45,
+        2.4
+      ]
+    },
+    {
+      "name": "Bedroom south short wall",
+      "kind": "architecture",
+      "min": [
+        0.0,
+        3.0,
+        0.0
+      ],
+      "max": [
+        0.6,
+        3.12,
+        2.4
+      ]
+    },
+    {
+      "name": "Bedroom south return",
+      "kind": "architecture",
+      "min": [
+        2.25,
+        3.0,
+        0.0
+      ],
+      "max": [
+        2.7,
+        3.12,
+        2.4
+      ]
+    },
+    {
+      "name": "Bedroom closet backing",
+      "kind": "architecture",
+      "min": [
+        3.42,
+        3.0000000000000004,
+        0.0
+      ],
+      "max": [
+        3.54,
+        6.120000000000001,
+        2.4
+      ]
+    },
+    {
+      "name": "Bedroom closet short partition",
+      "kind": "architecture",
+      "min": [
+        2.6999999999999997,
+        3.0,
+        0.0
+      ],
+      "max": [
+        2.82,
+        3.8599999999999994,
+        2.4
+      ]
+    },
+    {
+      "name": "NW bedroom pillar",
+      "kind": "architecture",
+      "min": [
+        0.0,
+        5.72,
+        0.0
+      ],
+      "max": [
+        0.65,
+        6.12,
+        2.4
+      ]
+    },
+    {
+      "name": "SW LDK pillar",
+      "kind": "architecture",
+      "min": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "max": [
+        0.65,
+        0.65,
+        2.4
+      ]
+    },
+    {
+      "name": "South middle pillar",
+      "kind": "architecture",
+      "min": [
+        3.5,
+        0.0,
+        0.0
+      ],
+      "max": [
+        4.2,
+        0.65,
+        2.4
+      ]
+    },
+    {
+      "name": "North closet pillar",
+      "kind": "architecture",
+      "min": [
+        3.275,
+        5.72,
+        0.0
+      ],
+      "max": [
+        3.9250000000000003,
+        6.22,
+        2.4
+      ]
+    },
+    {
+      "name": "Bedroom closet body",
+      "kind": "architecture",
+      "min": [
+        2.81,
+        3.93,
+        0.0
+      ],
+      "max": [
+        3.4099999999999997,
+        6.050000000000001,
+        2.1
+      ]
+    },
+    {
+      "name": "LDK storage cabinet",
+      "kind": "architecture",
+      "min": [
+        2.79,
+        3.18,
+        0.0
+      ],
+      "max": [
+        3.41,
+        3.78,
+        2.06
+      ]
+    },
+    {
+      "name": "Wet room south wall",
+      "kind": "architecture",
+      "min": [
+        3.5,
+        3.8,
+        0.0
+      ],
+      "max": [
+        4.0,
+        3.92,
+        2.4
+      ]
+    },
+    {
+      "name": "Wet room south wall east",
+      "kind": "architecture",
+      "min": [
+        4.8,
+        3.8,
+        0.0
+      ],
+      "max": [
+        7.2,
+        3.92,
+        2.4
+      ]
+    },
+    {
+      "name": "Genkan west partition",
+      "kind": "architecture",
+      "min": [
+        4.94,
+        0.0,
+        0.0
+      ],
+      "max": [
+        5.06,
+        0.65,
+        2.4
+      ]
+    },
+    {
+      "name": "Genkan west upper return",
+      "kind": "architecture",
+      "min": [
+        4.94,
+        1.45,
+        0.0
+      ],
+      "max": [
+        5.06,
+        1.55,
+        2.4
+      ]
+    },
+    {
+      "name": "Genkan north partition",
+      "kind": "architecture",
+      "min": [
+        5.0,
+        1.49,
+        0.0
+      ],
+      "max": [
+        7.199999999999999,
+        1.61,
+        2.4
+      ]
+    },
+    {
+      "name": "Toilet partition",
+      "kind": "architecture",
+      "min": [
+        4.090000000000001,
+        3.8599999999999994,
+        0.0
+      ],
+      "max": [
+        4.21,
+        5.1,
+        2.4
+      ]
+    },
+    {
+      "name": "Toilet north",
+      "kind": "architecture",
+      "min": [
+        3.5,
+        5.04,
+        0.0
+      ],
+      "max": [
+        4.15,
+        5.159999999999999,
+        2.4
+      ]
+    },
+    {
+      "name": "Bathroom west",
+      "kind": "architecture",
+      "min": [
+        5.46,
+        3.8600000000000003,
+        0.0
+      ],
+      "max": [
+        5.579999999999999,
+        5.78,
+        2.4
+      ]
+    },
+    {
+      "name": "PS front",
+      "kind": "architecture",
+      "min": [
+        6.15,
+        4.920000000000001,
+        0.0
+      ],
+      "max": [
+        7.200000000000001,
+        5.04,
+        2.4
+      ]
+    },
+    {
+      "name": "Washroom door parked open 180 degrees",
+      "kind": "architecture",
+      "min": [
+        4.8,
+        3.7575,
+        0.0
+      ],
+      "max": [
+        5.6000000000000005,
+        3.7925,
+        2.0
+      ]
+    },
+    {
+      "name": "Kitchen base",
+      "kind": "architecture",
+      "min": [
+        6.56,
+        1.6199999999999999,
+        0.0
+      ],
+      "max": [
+        7.2,
+        3.1399999999999997,
+        0.85
+      ]
+    },
+    {
+      "name": "Fridge envelope illustrative",
+      "kind": "architecture",
+      "min": [
+        6.5600000000000005,
+        3.2,
+        0.0
+      ],
+      "max": [
+        7.18,
+        3.8,
+        1.5
+      ]
+    },
+    {
+      "name": "Bathtub outer",
+      "kind": "architecture",
+      "min": [
+        5.6850000000000005,
+        4.0,
+        0.0
+      ],
+      "max": [
+        7.035,
+        4.74,
+        0.6
+      ]
+    },
+    {
+      "name": "Washing machine illustrative",
+      "kind": "architecture",
+      "min": [
+        4.88,
+        5.11,
+        0.0
+      ],
+      "max": [
+        5.46,
+        5.69,
+        0.9
+      ]
+    }
+  ],
+  "closet": [
+    2.79,
+    2.67,
+    3.41,
+    3.12
+  ],
+  "corrections": {
+    "skadis_removed": true,
+    "ac_wall": "south balcony",
+    "ac_position": [
+      0.4000000059604645,
+      0.1599999964237213,
+      2.0999999046325684
+    ]
+  }
+}
