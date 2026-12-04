@@ -6,7 +6,7 @@ import {OrbitControls} from './vendor/OrbitControls.js';
 import {GLTFLoader} from './vendor/GLTFLoader.js';
 import {corners,overlap,rect,distance,norm,validateLayout} from './geometry.mjs';
 const $=id=>document.getElementById(id),canvas=$('canvas'),viewport=$('viewport');
-const storeKey='legato-layout-default-20261204',legacyKey='legato-layout-default-20261202',Z=new THREE.Vector3(0,0,1);let renderer,scene,camera,controls,root,data,selected=null,items=[],view='3d',history=[],future=[],drag=null,boxHelper,grid,ground,ready=false,savingOK=true;
+const storeKey='legato-layout-default-20261204c',priorKey='legato-layout-default-20261204',legacyKey='legato-layout-default-20261202',Z=new THREE.Vector3(0,0,1);let renderer,scene,camera,controls,root,data,selected=null,items=[],view='3d',history=[],future=[],drag=null,boxHelper,grid,ground,ready=false,savingOK=true;
 function toast(text){$('toast').innerHTML=icon(/invalid|unable|could not|compatible|between|small Legato/i.test(text)?'warning':'check');$('toast').title=text;$('toast').setAttribute('aria-label',text);$('toast').style.display='block';clearTimeout(toast.timer);toast.timer=setTimeout(()=>$('toast').style.display='none',3000);}
 function defaultPieces(){return [...data.objects,...data.fixtures];}
 function importLayout(file){
@@ -15,9 +15,17 @@ function importLayout(file){
     // Only migrate the old default rug pose; keep any custom rug placement.
     const rug=poses.find(p=>p.id==='stoense');
     if(rug&&Math.hypot(rug.x-2.73,rug.y-1.51)<.001&&Math.abs(rug.angle)<.01)
-      rug.y=data.objects.find(o=>o.id==='stoense').y;
+      rug.y=1.68;
   }
   return poses;
+}
+function sameLayout(poses,baseline){
+  if(poses.length!==baseline.length)return false;
+  const original=new Map(baseline.map(p=>[p.id,p]));
+  return poses.every(p=>{
+    const q=original.get(p.id);
+    return q&&Math.hypot(p.x-q.x,p.y-q.y)<.001&&Math.abs(norm(p.angle-q.angle+180)-180)<.01;
+  });
 }
 function snapshot(){return items.map(o=>({id:o.id,x:o.x,y:o.y,angle:o.angle}));}
 function fileData(){return {format:'legato-layout',version:1,furnishingRevision:2,units:'metres',axes:'X east, Y north, Z up',savedAt:new Date().toISOString(),objects:snapshot()};}
@@ -69,7 +77,7 @@ function setNight(enabled){
 }
 function wire(){$('nightMode').onclick=()=>setNight(!night);canvas.addEventListener('pointerdown',onDown,true);canvas.addEventListener('pointermove',onMove);canvas.addEventListener('pointerup',onUp);canvas.addEventListener('pointercancel',onUp);$('deselect').onclick=()=>select(null);$('rotateLeft').onclick=()=>rotate(-90);$('rotateRight').onclick=()=>rotate(90);$('applyPosition').onclick=()=>{let x=Number($('posX').value),y=Number($('posY').value),a=Number($('angle').value);if(![x,y,a].every(Number.isFinite)||x< -1||x>9||y< -1||y>9){toast('Use positions between −1 and 9 metres.');refresh();return;}let before=snapshot();changeSelected(x,y,a);commit(before);};document.querySelectorAll('[data-view]').forEach(b=>b.onclick=()=>setView(b.dataset.view));$('fit').onclick=()=>setView(view==='sofa'?'3d':view);$('gridToggle').onchange=()=>{grid.visible=$('gridToggle').checked;requestRender();};$('undo').onclick=()=>{if(!history.length)return;future.push(snapshot());apply(history.pop());persist();};$('redo').onclick=()=>{if(!future.length)return;history.push(snapshot());apply(future.pop());persist();};$('reset').onclick=()=>$('resetDialog').showModal();$('cancelReset').onclick=()=>$('resetDialog').close();$('confirmReset').onclick=()=>{let before=snapshot();apply(defaultPieces().map(o=>({id:o.id,x:o.x,y:o.y,angle:o.angle})));commit(before);$('resetDialog').close();toast('Starting layout restored.');};$('download').onclick=()=>download(new Blob([JSON.stringify(fileData(),null,2)],{type:'application/json'}),'Legato-layout.json');$('load').onclick=()=>$('file').click();$('file').onchange=async()=>{let f=$('file').files[0];if(!f)return;try{if(f.size>100000)throw Error('Please open a small Legato layout JSON file.');const poses=importLayout(JSON.parse(await f.text()));let before=snapshot();apply(poses);commit(before);toast('Layout opened.');}catch(e){toast(e.message);}finally{$('file').value='';}};$('screenshot').onclick=()=>{renderer.render(scene,camera);canvas.toBlob(b=>{if(b)download(b,'Legato-layout.png');});};document.addEventListener('keydown',e=>{if(e.target.matches('input,textarea')||$('resetDialog').open)return;if((e.ctrlKey||e.metaKey)&&e.key.toLowerCase()==='z'){e.preventDefault();$(e.shiftKey?'redo':'undo').click();return;}if(e.key==='Escape'){select(null);return;}if(!selected)return;if(e.key.toLowerCase()==='r'){e.preventDefault();rotate(e.shiftKey?-90:90);}let d={ArrowLeft:[-.05,0],ArrowRight:[.05,0],ArrowUp:[0,.05],ArrowDown:[0,-.05]}[e.key];if(d){e.preventDefault();let before=snapshot();changeSelected(selected.x+d[0]*(e.shiftKey?5:1),selected.y+d[1]*(e.shiftKey?5:1),selected.angle);commit(before);}});}
 function download(blob,name){let url=URL.createObjectURL(blob),a=document.createElement('a');a.href=url;a.download=name;a.click();setTimeout(()=>URL.revokeObjectURL(url),2000);}
-async function init(){renderer=new THREE.WebGLRenderer({canvas,antialias:true,preserveDrawingBuffer:true});renderer.setPixelRatio(Math.min(devicePixelRatio,1.5));renderer.setSize(viewport.clientWidth,viewport.clientHeight,false);renderer.shadowMap.enabled=true;renderer.shadowMap.type=THREE.PCFSoftShadowMap;renderer.toneMapping=THREE.ACESFilmicToneMapping;renderer.toneMappingExposure=1.25;scene=new THREE.Scene();scene.background=new THREE.Color(0xe9eff2);const ambient=new THREE.HemisphereLight(0xffffff,0x93a0ad,2.3);scene.add(ambient);let light=new THREE.DirectionalLight(0xfff4df,3);light.position.set(0,-4,10);light.castShadow=true;light.shadow.mapSize.set(2048,2048);Object.assign(light.shadow.camera,{left:-10,right:10,top:10,bottom:-10,near:.1,far:30});light.shadow.bias=-.0005;light.shadow.normalBias=.025;scene.add(light);let fill=new THREE.DirectionalLight(0xdceeff,1.2);fill.position.set(8,5,9);scene.add(fill);daylight=[ambient,light,fill];ground=new THREE.Mesh(new THREE.PlaneGeometry(200,200),new THREE.MeshStandardMaterial({color:0xe9eff2,roughness:1}));ground.position.z=-.14;ground.receiveShadow=true;scene.add(ground);grid=new THREE.GridHelper(18,36,0x82a0ac,0xb5c8cf);grid.rotation.x=Math.PI/2;grid.position.set(3.6,2.5,.012);grid.visible=false;scene.add(grid);data=await fetch('assets/planner.json?v=20261204b').then(r=>{if(!r.ok)throw Error('Model data unavailable');return r.json();});let gltf=await new GLTFLoader().loadAsync('assets/Legato_Byakko_3B.glb');root=gltf.scene;root.rotation.x=Math.PI/2;scene.add(root);root.updateMatrixWorld(true);for(const spec of defaultPieces()){
+async function init(){renderer=new THREE.WebGLRenderer({canvas,antialias:true,preserveDrawingBuffer:true});renderer.setPixelRatio(Math.min(devicePixelRatio,1.5));renderer.setSize(viewport.clientWidth,viewport.clientHeight,false);renderer.shadowMap.enabled=true;renderer.shadowMap.type=THREE.PCFSoftShadowMap;renderer.toneMapping=THREE.ACESFilmicToneMapping;renderer.toneMappingExposure=1.25;scene=new THREE.Scene();scene.background=new THREE.Color(0xe9eff2);const ambient=new THREE.HemisphereLight(0xffffff,0x93a0ad,2.3);scene.add(ambient);let light=new THREE.DirectionalLight(0xfff4df,3);light.position.set(0,-4,10);light.castShadow=true;light.shadow.mapSize.set(2048,2048);Object.assign(light.shadow.camera,{left:-10,right:10,top:10,bottom:-10,near:.1,far:30});light.shadow.bias=-.0005;light.shadow.normalBias=.025;scene.add(light);let fill=new THREE.DirectionalLight(0xdceeff,1.2);fill.position.set(8,5,9);scene.add(fill);daylight=[ambient,light,fill];ground=new THREE.Mesh(new THREE.PlaneGeometry(200,200),new THREE.MeshStandardMaterial({color:0xe9eff2,roughness:1}));ground.position.z=-.14;ground.receiveShadow=true;scene.add(ground);grid=new THREE.GridHelper(18,36,0x82a0ac,0xb5c8cf);grid.rotation.x=Math.PI/2;grid.position.set(3.6,2.5,.012);grid.visible=false;scene.add(grid);data=await fetch('assets/planner.json?v=20261204c').then(r=>{if(!r.ok)throw Error('Model data unavailable');return r.json();});let gltf=await new GLTFLoader().loadAsync('assets/Legato_Byakko_3B.glb');root=gltf.scene;root.rotation.x=Math.PI/2;scene.add(root);root.updateMatrixWorld(true);for(const spec of defaultPieces()){
 const n=spec.model?createFurnishing(spec):root.getObjectByName(spec.id);
 if(!n)throw Error(`Missing furniture group: ${spec.id}`);
 if(spec.model)scene.add(n);else scene.attach(n);
@@ -80,12 +88,12 @@ root.traverse(n=>{if(n.name.startsWith('Ceiling_lamp')||n.name.startsWith('Ceili
 const saved=localStorage.getItem(storeKey);
 if(saved)apply(importLayout(JSON.parse(saved)));
 else {
-  const legacy=localStorage.getItem(legacyKey);
-  if(legacy){
-    const poses=importLayout(JSON.parse(legacy));
-    const originals=new Map(data.objects.filter(o=>o.legacyPose).map(o=>[o.id,o.legacyPose]));
-    const oldDefault=poses.every(p=>{const q=originals.get(p.id);return q&&Math.hypot(p.x-q.x,p.y-q.y)<.001&&Math.abs(norm(p.angle-q.angle+180)-180)<.01;});
-    if(!oldDefault)apply(poses);
+  const prior=localStorage.getItem(priorKey),legacy=localStorage.getItem(legacyKey);
+  if(prior||legacy){
+    const file=JSON.parse(prior||legacy), poses=importLayout(file);
+    const baselines=prior?data.previousStartingLayouts:[data.objects.filter(o=>o.legacyPose).map(o=>({id:o.id,...o.legacyPose}))];
+    // An untouched prior default should advance. Any custom layout stays as it was.
+    if(!baselines.some(baseline=>sameLayout(file.objects,baseline)))apply(poses);
   }
 }
 }catch{toast('Saved layout could not be restored. Starting layout loaded.');}persist();refresh();$('loading').hidden=true;new ResizeObserver(()=>{const w=viewport.clientWidth,h=viewport.clientHeight;renderer.setSize(w,h,false);if(w&&h)fitProjection(w/h);requestRender();}).observe(viewport);requestRender();}
