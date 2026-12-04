@@ -224,16 +224,16 @@
       "angle": 90
     },
     {
-      "id": "nipasen",
-      "model": "nipasen",
-      "label": "NIPÅSEN · Shoe bench",
+      "id": "nipasen_coat",
+      "model": "nipasen_coat",
+      "label": "NIPÅSEN · Coat stand",
       "dimensions": [
-        0.79,
-        0.35,
-        0.52
+        0.56,
+        0.56,
+        1.81
       ],
-      "x": 5.71,
-      "y": 0.2,
+      "x": 5.46,
+      "y": 0.32,
       "angle": 0
     },
     {
@@ -254,12 +254,12 @@
       "model": "stoense",
       "label": "STOENSE · Off-white rug",
       "dimensions": [
-        2.4,
-        1.7,
+        3,
+        2,
         0.014
       ],
       "x": 2.73,
-      "y": 1.51,
+      "y": 1.68,
       "angle": 0,
       "underlay": true
     }
@@ -784,7 +784,6 @@
       "x": 5.7,
       "y": 3.2,
       "angle": 0,
-      "fixed": true,
       "ceilingHeight": 2.4
     },
     {
@@ -799,7 +798,6 @@
       "x": 3.7,
       "y": 2.3,
       "angle": 0,
-      "fixed": true,
       "ceilingHeight": 2.4
     },
     {
@@ -814,7 +812,6 @@
       "x": 1.35,
       "y": 4.7,
       "angle": 0,
-      "fixed": true,
       "ceilingHeight": 2.4
     }
   ]

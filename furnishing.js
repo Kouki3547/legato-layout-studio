@@ -89,14 +89,24 @@ function isjakt(g) {
   const bounce=spotlight(g,[0,0,2.32],[0,0,0],0xffd6a0,61,Math.PI*.43,4.7);
   bounce.shadow.intensity=.65;
 }
-function nipasen(g) {
-  for(const x of [-.371,.371]) for(const y of [-.154,.154])
-    box(g,x,y,.254,.025,.025,.508,black);
-  box(g,0,0,.505,.79,.35,.03,black);
-  for(const z of [.10,.265]) {
-    for(const x of [-.37,.37]) box(g,x,0,z,.02,.33,.025,black);
-    for(let j=0;j<9;j++) box(g,0,-.14+j*.035,z,.74,.009,.015,black);
+function nipasenCoat(g) {
+  const steel=mat(0x161719,.48,.36);
+  cylinder(g,0,0,1.00,.012,.012,1.32,steel);
+  ring(g,.17,.226,.006,steel);
+  const tube=(a,profile,r)=>{
+    const points=profile.map(([d,z])=>new THREE.Vector3(d*Math.cos(a),d*Math.sin(a),z));
+    mesh(g,new THREE.TubeGeometry(new THREE.CatmullRomCurve3(points),20,r,8,false),steel);
+    const tip=points.at(-1);
+    mesh(g,new THREE.SphereGeometry(r,12,8),steel,...tip.toArray());
+  };
+  for(let i=0;i<4;i++){
+    const a=i*Math.PI/2;
+    tube(a,[[.023,.57],[.023,.49],[.043,.44],[.138,.31],[.226,.17],[.260,.105],[.273,.012]],.007);
+    cylinder(g,.273*Math.cos(a),.273*Math.sin(a),.005,.007,.007,.010,steel);
+    tube(a,[[.016,1.57],[.020,1.65],[.059,1.69],[.129,1.716],[.178,1.75],[.187,1.802]],.008);
+    tube(a,[[.017,1.63],[.018,1.55],[.031,1.522],[.060,1.520],[.077,1.536]],.006);
   }
+  for(let i=0;i<8;i++) tube((i+.5)*Math.PI/4,[[.012,1.08],[.016,1.032],[.039,1.018],[.066,1.033]],.005);
 }
 function flaknan(g) {
   const face=new THREE.Group(); face.position.set(0,.06,.735); face.rotation.x=.12; g.add(face);
@@ -105,7 +115,7 @@ function flaknan(g) {
   for(const x of [-.132,.132]) rod(g,[x,.045,.99],[x,-.174,.012],.008,white);
   rod(g,[-.134,-.174,.017],[.134,-.174,.017],.008,white);
 }
-function stoense(g) {
+function stoense(g,_height,[width,depth,thickness]) {
   const w=2.4,d=1.7, r=.012, shape=new THREE.Shape();
   shape.moveTo(-w/2+r,-d/2); shape.lineTo(w/2-r,-d/2); shape.quadraticCurveTo(w/2,-d/2,w/2,-d/2+r);
   shape.lineTo(w/2,d/2-r); shape.quadraticCurveTo(w/2,d/2,w/2-r,d/2);
@@ -120,14 +130,15 @@ function stoense(g) {
   const nap=new THREE.DataTexture(pixels,size,size);nap.wrapS=nap.wrapT=THREE.RepeatWrapping;
   nap.repeat.set(9,9);nap.magFilter=THREE.LinearFilter;nap.minFilter=THREE.LinearMipmapLinearFilter;
   nap.generateMipmaps=true;nap.needsUpdate=true;material.bumpMap=nap;material.bumpScale=.003;
-  const geometry=new THREE.ExtrudeGeometry(shape,{depth:.014,bevelEnabled:false,curveSegments:4});
+  const geometry=new THREE.ExtrudeGeometry(shape,{depth:thickness,bevelEnabled:false,curveSegments:4});
+  geometry.scale(width/2.4,depth/1.7,1);
   mesh(g,geometry,material,0,0,.001).userData.noShadow=true;
 }
-const builders={torared,gullsudare,virrmo,isjakt,nipasen,flaknan,stoense};
+const builders={torared,gullsudare,virrmo,isjakt,nipasen_coat:nipasenCoat,flaknan,stoense};
 export function createFurnishing(spec) {
   const group=new THREE.Group(); group.name=spec.id;
   group.userData.lights=[]; group.userData.diffusers=[];
-  builders[spec.model](group,spec.ceilingHeight);
+  builders[spec.model](group,spec.ceilingHeight,spec.dimensions);
   return group;
 }
 export function switchFixtures(items,enabled) {
